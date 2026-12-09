@@ -18,3 +18,4 @@ starlette-graphene3==0.6.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 uvicorn==0.55.0
+sqlmodel
