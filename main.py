@@ -129,6 +129,7 @@ sqlite_file_name = "inventory.db"
 sqlite_url = f"sqlite:///{sqlite_file_name}"
 
 engine = create_engine(sqlite_url, connect_args={"check_same_thread":False})
+IS_RENDER = os.environ.get("RENDER") is not None
 
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -170,6 +171,15 @@ class Item(ItemBase,table = True) :
 
 
 
+if IS_RENDER:
+    # On Render, save the database inside the open, readable '/tmp' directory
+    sqlite_file_name = "/tmp/inventory.db"
+else:
+    # Locally on your machine, keep it standard
+    sqlite_file_name = "inventory.db"
+
+sqlite_url = f"sqlite:///{sqlite_file_name}"
+engine = create_engine(sqlite_url, connect_args={"check_same_thread": False})
 
 @app.on_event("startup")
 def on_startup():
