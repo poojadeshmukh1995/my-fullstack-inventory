@@ -195,13 +195,18 @@ def get_db():
 #     return MOCK_DB
 
 @app.get("/items", response_model=List[Item])
-def get_all_items(search: Optional[str] = None, db: Session = Depends(get_db)):
+def get_all_items(search: Optional[str] = None, 
+                  limit:int=5,
+                  offset:int = 0,
+                  db: Session = Depends(get_db)):
     # 1. Start with the baseline query (SELECT * FROM item)
     statement = select(Item)
     
     # 2. If Angular appended '?search=something', add the WHERE condition
     if search:
         statement = statement.where(Item.name.contains(search))
+
+    statement = statement.offset(offset).limit(limit)
         
     # 3. Execute whatever the final statement is and return it
     results = db.exec(statement).all()
