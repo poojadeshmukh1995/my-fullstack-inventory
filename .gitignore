@@ -1,0 +1,12 @@
+# Ignore python virtual environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Ignore local sqlite files
+*.db
+
+# Ignore local node modules if angular is in this directory
+node_modules/
+dist/
